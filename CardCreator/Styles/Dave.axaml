@@ -75,6 +75,8 @@
     <!-- ===================== CONTAINERS ===================== -->
     <Style Selector="Border.panel">
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{StaticResource Radius}" />
     </Style>
     <Style Selector="Border.divider">
@@ -162,6 +164,11 @@
         <Setter Property="AcceptsReturn" Value="True" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="VerticalContentAlignment" Value="Top" />
+    </Style>
+    <Style Selector="TextBox.area /template/ Border#PART_BorderElement, TextBox.area:pointerover /template/ Border#PART_BorderElement, TextBox.area:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
     </Style>
     <Style Selector="ComboBox">
         <Setter Property="CornerRadius" Value="{StaticResource Radius}" />

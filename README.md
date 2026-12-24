@@ -97,14 +97,17 @@ Ready-to-run versions for Windows and Linux are on the download page: [TCG-Creat
 since it's included:
 
 ```bash
-tar xzf cardcreator-1.0.0-linux-x86_64.tar.gz
-cd cardcreator-1.0.0-linux-x86_64
+tar xzf cardcreator-1.0.1-linux-x86_64.tar.gz
+cd cardcreator-1.0.1-linux-x86_64
 ./install.sh
 ```
 
 This adds **CardCreator** to your applications menu and the `cardcreator` command. To upgrade, run a newer
 download's `install.sh`. To remove it, run `./uninstall.sh`. Your cards in `~/.config/CardCreator` are
 never touched by either.
+
+**Installing on Windows:** unzip `cardcreator-1.0.1-win-x64.zip` and run `install.cmd` in it. This puts
+CardCreator in your Start menu, no admin rights needed. To remove it, run `uninstall.cmd`.
 
 ---
 
@@ -118,16 +121,8 @@ cd TCG-Creator/CardCreator
 dotnet run
 ```
 
-To make a stand-alone copy to hand out:
-
-```bash
-dotnet publish -r linux-x64 --self-contained -c Release    # Linux
-dotnet publish -r win-x64 --self-contained -c Release      # Windows
-```
-
-To build the Linux download with its installer (`dist/cardcreator-<version>-linux-x86_64.tar.gz`), run
-`sh packaging/linux/build_linux.sh` from the repo root. The version comes from `<Version>` in
-`CardCreator/CardCreator.csproj`.
+The Linux and Windows downloads are built by `~/dev/csharp/install.sh TCG-Creator` (settings in `app.conf`).
+The version comes from `<Version>` in `CardCreator/CardCreator.csproj`.
 
 The card frame is a "frame set": a folder of four rendered pictures plus a small file listing the colors (`CardCreator/Assets/frames/monolith`). Any color is worked out from those pictures on the spot, so adding a color is one line in `set.json`, not a new render. `tools/render_set.py` makes the four pictures from the Blender file.
 
